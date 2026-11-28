@@ -1,1 +1,230 @@
-UPDATED_HTML_WITH_EMBEDDED_LOGO
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlackDot Aviation | Portal de Piloto</title>
+<style>
+  :root {
+    --bg: #000000;
+    --bg-card: #0a0a0a;
+    --border: #222222;
+    --text: #ffffff;
+    --text-muted: #aaaaaa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+  }
+  .login-screen {
+    position: fixed; inset: 0; background: #000;
+    display: flex; align-items: center; justify-content: center; z-index: 1000;
+  }
+  .login-screen.hidden { display: none; }
+  .login-box {
+    background: #0a0a0a; border: 1px solid #222; border-radius: 16px;
+    padding: 40px; width: 100%; max-width: 420px;
+  }
+  .login-logo { text-align: center; margin-bottom: 32px; }
+  .login-logo .logo-mark {
+    width: 80px; height: 80px; margin: 0 auto 16px;
+    background: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; color: #000;
+  }
+  .login-logo h1 { font-size: 22px; letter-spacing: 2px; font-weight: 600; }
+  .login-logo p { color: #aaa; font-size: 13px; margin-top: 4px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; color: #aaa; margin-bottom: 6px; text-transform: uppercase; }
+  .form-group input {
+    width: 100%; padding: 12px; background: #000; border: 1px solid #222;
+    border-radius: 8px; color: #fff; font-size: 14px;
+  }
+  .form-group input:focus { outline: none; border-color: #fff; }
+  .btn-primary {
+    width: 100%; padding: 13px; background: #fff; color: #000;
+    border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+  }
+  .demo-note { text-align: center; margin-top: 16px; font-size: 12px; color: #aaa; }
+  .app { display: none; }
+  .app.active { display: block; }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 240px;
+    background: #000; border-right: 1px solid #222; padding: 24px 0;
+  }
+  .sidebar-logo { padding: 0 24px 24px; border-bottom: 1px solid #222; display: flex; align-items: center; gap: 12px; }
+  .sidebar-logo .logo-mark {
+    width: 36px; height: 36px; background: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #000;
+  }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; color: #aaa; cursor: pointer; }
+  .nav-item:hover, .nav-item.active { background: #111; color: #fff; }
+  .nav-item.active { border-right: 3px solid #fff; }
+  .main { margin-left: 240px; min-height: 100vh; }
+  .topbar {
+    height: 64px; background: #000; border-bottom: 1px solid #222;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+  }
+  .pilot-avatar {
+    width: 36px; height: 36px; background: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: 600; color: #000;
+  }
+  .content { padding: 28px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .page-header h1 { font-size: 24px; font-weight: 600; }
+  .page-header p { color: #aaa; font-size: 14px; margin-top: 4px; }
+  .hero {
+    height: 50vh; background: #000; display: flex; align-items: center; justify-content: center;
+    text-align: center; border-bottom: 1px solid #222; margin: -28px -28px 40px -28px;
+  }
+  .hero h1 { font-size: 48px; letter-spacing: 4px; }
+  .hero p { color: #ccc; margin-top: 12px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; }
+  .stat-card { background: #0a0a0a; border: 1px solid #222; border-radius: 12px; padding: 20px; }
+  .stat-card .label { font-size: 12px; color: #aaa; text-transform: uppercase; }
+  .stat-card .value { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .section-title { font-size: 16px; font-weight: 600; margin: 28px 0 16px; }
+  .training-item, .roster-table { background: #0a0a0a; border: 1px solid #222; border-radius: 12px; margin-bottom: 12px; }
+  .training-item { padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 16px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #222; }
+  th { color: #aaa; font-size: 12px; text-transform: uppercase; background: #000; }
+  .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; border: 1px solid #333; background: #111; }
+  .progress-bar { width: 140px; height: 6px; background: #222; border-radius: 3px; }
+  .progress-fill { height: 100%; background: #fff; border-radius: 3px; }
+  @media (max-width: 900px) {
+    .sidebar { width: 70px; }
+    .sidebar-logo h2, .nav-item span { display: none; }
+    .main { margin-left: 70px; }
+  }
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo-mark">BD</div>
+      <h1>BLACKDOT AVIATION</h1>
+      <p>Portal de Pilotos · Operaciones Corporativas</p>
+    </div>
+    <form onsubmit="login(event)">
+      <div class="form-group">
+        <label>Código de Piloto</label>
+        <input type="text" value="BD-4821" required>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" value="demo" required>
+      </div>
+      <button type="submit" class="btn-primary">Acceder al Portal</button>
+    </form>
+    <p class="demo-note">Modo demostración · Cualquier código funciona</p>
+  </div>
+</div>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">BD</div>
+      <h2>BLACKDOT</h2>
+    </div>
+    <nav>
+      <div class="nav-item active" onclick="showPage('home')"><span>Inicio</span></div>
+      <div class="nav-item" onclick="showPage('dashboard')"><span>Dashboard</span></div>
+      <div class="nav-item" onclick="showPage('training')"><span>Entrenamiento</span></div>
+      <div class="nav-item" onclick="showPage('roster')"><span>Roster</span></div>
+      <div class="nav-item" onclick="showPage('profile')"><span>Perfil</span></div>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <span style="color:#aaa; font-size:13px;">Portal de Piloto</span>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="text-align:right;">
+          <div style="font-weight:600;">Cap. Alejandro Ruiz</div>
+          <div style="font-size:12px; color:#aaa;">Captain · Global 6000</div>
+        </div>
+        <div class="pilot-avatar">AR</div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="page active" id="page-home">
+        <div class="hero">
+          <div>
+            <h1>BLACKDOT</h1>
+            <p>Aviación Corporativa · Entrenamiento y Operaciones</p>
+          </div>
+        </div>
+        <div class="page-header">
+          <h1>Bienvenido a BlackDot Aviation</h1>
+          <p>Flota Global 6000 · Operaciones corporativas de largo alcance</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">Flota</div><div class="value">Global 6000</div></div>
+          <div class="stat-card"><div class="label">Alcance</div><div class="value">6.000 nm</div></div>
+          <div class="stat-card"><div class="label">Techo</div><div class="value">FL510</div></div>
+          <div class="stat-card"><div class="label">Crucero</div><div class="value">Mach 0.88</div></div>
+        </div>
+      </div>
+      <div class="page" id="page-dashboard">
+        <div class="page-header"><h1>Buenos días, Alejandro</h1><p>Resumen de actividad</p></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">Horas Totales</div><div class="value">1.847</div></div>
+          <div class="stat-card"><div class="label">Vuelos este mes</div><div class="value">12</div></div>
+          <div class="stat-card"><div class="label">Entrenamiento</div><div class="value">78%</div></div>
+          <div class="stat-card"><div class="label">Próximo vuelo</div><div class="value" style="font-size:18px;">Mañana 09:30</div></div>
+        </div>
+      </div>
+      <div class="page" id="page-training">
+        <div class="page-header"><h1>Programa de Entrenamiento</h1><p>Global 6000</p></div>
+        <div class="training-item">
+          <div><strong>Type Rating · Global 6000</strong><br><span style="color:#aaa; font-size:13px;">Sesión 5 de 8</span></div>
+          <div style="text-align:right;"><span class="badge">En progreso</span><div class="progress-bar" style="margin-top:8px;"><div class="progress-fill" style="width:62%"></div></div></div>
+        </div>
+        <div class="training-item">
+          <div><strong>Operaciones Corporativas Jet</strong><br><span style="color:#aaa; font-size:13px;">Completado</span></div>
+          <div style="text-align:right;"><span class="badge">Completado</span><div class="progress-bar" style="margin-top:8px;"><div class="progress-fill" style="width:100%"></div></div></div>
+        </div>
+      </div>
+      <div class="page" id="page-roster">
+        <div class="page-header"><h1>Roster Operativo</h1></div>
+        <div class="roster-table">
+          <table>
+            <thead><tr><th>Vuelo</th><th>Ruta</th><th>Aeronave</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>BD-214</td><td>LEMD → EGLL</td><td>Global 6000</td><td>Confirmado</td></tr>
+              <tr><td>BD-218</td><td>EGLL → LFPG</td><td>Global 6000</td><td>Programado</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="page" id="page-profile">
+        <div class="page-header"><h1>Perfil de Piloto</h1></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">Nombre</div><div class="value" style="font-size:18px;">Alejandro Ruiz Mendoza</div></div>
+          <div class="stat-card"><div class="label">Código</div><div class="value" style="font-size:18px;">BD-4821</div></div>
+          <div class="stat-card"><div class="label">Rango</div><div class="value" style="font-size:18px;">Captain</div></div>
+          <div class="stat-card"><div class="label">Aeronave</div><div class="value" style="font-size:18px;">Global 6000</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function login(e) {
+  e.preventDefault();
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('app').classList.add('active');
+}
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
